@@ -24,6 +24,10 @@ jobs:
           node-version: '22'
           registry-url: 'https://registry.npmjs.org'
 
+      # Trusted publishing needs npm 11.5.1 or later; Node 22 ships npm 10.
+      - name: Upgrade npm
+        run: npm install -g npm@11
+
       - name: Install dependencies
         run: npm ci
 
@@ -36,7 +40,6 @@ jobs:
       - name: Publish with provenance
         run: npm publish --provenance --access public
         env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
           # @n8n/node-cli's prepublishOnly hook blocks bare `npm publish` unless this
           # is set, to force use of its local `npm run release` flow. This workflow
           # is our sanctioned release process instead, so we assert that explicitly.
